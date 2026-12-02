@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bahan Ajar IPA Interaktif: Pewarisan Sifat (Hereditas) - Ibu Iin Indriyati</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Poppins & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0fdf4;
+            color: #1e293b;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Animasi Transisi Halus */
+        .tab-panel {
+            animation: fadeSlideUp 0.35s ease-out;
+        }
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Highlight Sel Punnett Dihibrid */
+        .dihybrid-cell {
+            transition: all 0.25s ease;
+        }
+        .dihybrid-cell.dimmed {
+            opacity: 0.25;
+            transform: scale(0.97);
+        }
+        .dihybrid-cell.highlighted {
+            transform: scale(1.03);
+            box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+            z-index: 10;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #ecfdf5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #10b981;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #059669;
+        }
+
+        /* Print-Friendly Stylesheet */
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            header, nav, .no-print, footer {
+                display: none !important;
+            }
+            #tab-latihan {
+                display: block !important;
+            }
+            #tab-materi, #tab-contoh {
+                display: none !important;
+            }
+            .print-header {
+                display: block !important;
+            }
+            .shadow-sm, .shadow-md, .shadow-lg {
+                box-shadow: none !important;
+            }
+            .border {
+                border-color: #cbd5e1 !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-gradient-to-br from-emerald-50 via-teal-50/40 to-slate-50">
+
+    <!-- HEADER KHUSUS SAAT DICETAK (PRINT) -->
+    <div class="print-header hidden border-b-2 border-slate-800 pb-4 mb-6">
+        <h1 class="text-xl font-bold text-slate-900">LEMBAR EVALUASI IPA: PEWARISAN SIFAT (HEREDITAS)</h1>
+        <p class="text-sm text-slate-600">Guru Pengampu: Ibu Iin Indriyati</p>
+        <div class="mt-2 text-sm flex gap-6">
+            <span>Nama Siswa: <strong id="print-student-name">-</strong></span>
+            <span>Kelas: <strong id="print-student-class">-</strong></span>
+            <span>Skor Akhir: <strong id="print-student-score">-</strong></span>
+        </div>
+    </div>
+
+    <!-- HEADER & IDENTITAS GURU -->
+    <header class="bg-gradient-to-r from-emerald-800 via-teal-700 to-emerald-900 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <!-- Identitas Modul -->
+                <div class="flex items-start sm:items-center gap-3.5">
+                    <div class="bg-white/15 backdrop-blur-sm p-3 rounded-2xl border border-white/20 shrink-0 shadow-inner">
+                        <!-- SVG Ikon Kromosom / DNA -->
+                        <svg class="w-8 h-8 text-emerald-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-400/25 text-emerald-100 border border-emerald-300/30 mb-1">
+                            <span>🧬 Modul Pembelajaran IPA Interaktif</span>
+                        </div>
+                        <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight leading-snug">
+                            Bahan Ajar IPA Interaktif: Pewarisan Sifat (Hereditas)
+                        </h1>
+                        <p class="text-emerald-100 text-xs sm:text-sm mt-1 flex items-center gap-2">
+                            <span>Disusun oleh:</span>
+                            <span class="bg-amber-300 text-emerald-950 font-bold px-2.5 py-0.5 rounded-md shadow-sm">Ibu Iin Indriyati</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Navigasi 3 Tab Utama -->
+                <nav class="flex bg-emerald-950/50 p-1.5 rounded-xl border border-white/15 backdrop-blur-sm self-stretch lg:self-auto" role="tablist">
+                    <button onclick="switchMainTab('materi')" id="nav-materi" class="main-tab-btn flex-1 lg:flex-none px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 bg-white text-emerald-900 shadow-sm flex items-center justify-center gap-1.5">
+                        <span>🔬</span>
+                        <span>Materi &amp; Simulasi</span>
+                    </button>
+                    <button onclick="switchMainTab('contoh')" id="nav-contoh" class="main-tab-btn flex-1 lg:flex-none px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 text-emerald-100 hover:text-white hover:bg-white/10 flex items-center justify-center gap-1.5">
+                        <span>📘</span>
+                        <span>Contoh &amp; Pembahasan</span>
+                    </button>
+                    <button onclick="switchMainTab('latihan')" id="nav-latihan" class="main-tab-btn flex-1 lg:flex-none px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 text-emerald-100 hover:text-white hover:bg-white/10 flex items-center justify-center gap-1.5">
+                        <span>📝</span>
+                        <span>Latihan Soal (10)</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- =========================================================================
+             TAB 1: MATERI & SIMULASI INTERAKTIF
+             ========================================================================= -->
+        <section id="tab-materi" class="tab-panel space-y-6">
+
+            <!-- Pengantar Singkat & Glosarium Genetika -->
+            <div class="bg-white rounded-2xl p-6 sm:p-7 shadow-sm border border-emerald-100">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-5">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-3 py-1 rounded-full border border-teal-200">
+                            Kamus Istilah Genetika
+                        </span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800 mt-2">Konsep Dasar Pewarisan Sifat (Hereditas)</h2>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-500 max-w-md">
+                        Pahami istilah kunci berikut sebelum menggunakan simulator persilangan di bawah ini.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-sm">
+                    <div class="bg-emerald-50/60 border border-emerald-200/80 rounded-xl p-3.5">
+                        <span class="font-bold text-emerald-900">1. Parental (P) &amp; Filial (F)</span>
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed"><strong>P</strong> adalah induk yang disilangkan. <strong>F₁</strong> adalah keturunan pertama (anak), sedangkan <strong>F₂</strong> adalah keturunan kedua (cucu).</p>
+                    </div>
+                    <div class="bg-teal-50/60 border border-teal-200/80 rounded-xl p-3.5">
+                        <span class="font-bold text-teal-900">2. Genotipe &amp; Fenotipe</span>
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed"><strong>Genotipe</strong> adalah susunan gen yang tidak tampak (simbol huruf, misal <em>BB</em>, <em>Bb</em>). <strong>Fenotipe</strong> adalah sifat yang tampak (misal Tinggi, Bulat).</p>
+                    </div>
+                    <div class="bg-cyan-50/60 border border-cyan-200/80 rounded-xl p-3.5">
+                        <span class="font-bold text-cyan-900">3. Dominan &amp; Resesif</span>
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed"><strong>Dominan</strong> (huruf besar, misal <em>B</em>) menutupi sifat pasangannya. <strong>Resesif</strong> (huruf kecil, misal <em>b</em>) tertutupi jika berpasangan dengan dominan.</p>
+                    </div>
+                    <div class="bg-amber-50/60 border border-amber-200/80 rounded-xl p-3.5">
+                        <span class="font-bold text-amber-900">4. Homozigot &amp; Heterozigot</span>
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed"><strong>Homozigot</strong> memiliki pasangan alel sama (<em>BB</em> atau <em>bb</em>). <strong>Heterozigot</strong> memiliki pasangan alel berbeda (<em>Bb</em>).</p>
+                    </div>
+                    <div class="bg-indigo-50/60 border border-indigo-200/80 rounded-xl p-3.5">
+                        <span class="font-bold text-indigo-900">5. Sifat Intermediet</span>
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">Dominansi tidak sempurna: genotipe heterozigot (<em>Mm</em>) memunculkan sifat campuran antara induk dominan dan resesif (misal Merah Muda).</p>
+                    </div>
+                    <div class="bg-rose-50/60 border border-rose-200/80 rounded-xl p-3.5">
+                        <span class="font-bold text-rose-900">6. Autosom &amp; Gonosom</span>
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed"><strong>Autosom</strong> adalah kromosom tubuh (tidak menentukan jenis kelamin). <strong>Gonosom</strong> adalah kromosom kelamin (XX pada wanita, XY pada pria).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sub-Navigasi 4 Topik Materi -->
+            <div class="bg-white rounded-2xl p-2 shadow-sm border border-emerald-100 grid grid-cols-2 lg:grid-cols-4 gap-2">
+                <button onclick="switchSubTopic('mono')" id="subbtn-mono" class="sub-topic-btn py-3 px-3 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-sm transition flex items-center justify-center gap-1.5">
+                    <span>🌱</span> A. Monohibrid
+                </button>
+                <button onclick="switchSubTopic('dihybrid')" id="subbtn-dihybrid" class="sub-topic-btn py-3 px-3 rounded-xl text-xs sm:text-sm font-bold bg-slate-50 text-slate-600 hover:bg-emerald-50 transition flex items-center justify-center gap-1.5">
+                    <span>🫛</span> B. Dihibrid
+                </button>
+                <button onclick="switchSubTopic('penyakit')" id="subbtn-penyakit" class="sub-topic-btn py-3 px-3 rounded-xl text-xs sm:text-sm font-bold bg-slate-50 text-slate-600 hover:bg-emerald-50 transition flex items-center justify-center gap-1.5">
+                    <span>🩺</span> C. Penyakit Menurun
+                </button>
+                <button onclick="switchSubTopic('darah')" id="subbtn-darah" class="sub-topic-btn py-3 px-3 rounded-xl text-xs sm:text-sm font-bold bg-slate-50 text-slate-600 hover:bg-emerald-50 transition flex items-center justify-center gap-1.5">
+                    <span>🩸</span> D. Golongan Darah
+                </button>
+            </div>
+
+            <!-- =====================================================================
+                 BAGIAN A: PERSILANGAN MONOHIBRID (HUKUM I MENDEL)
+                 ===================================================================== -->
+            <div id="subtopic-mono" class="sub-topic-panel space-y-6">
+                <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-emerald-100">
+                    <div class="border-b border-slate-100 pb-4 mb-6">
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">
+                            Hukum I Mendel (Hukum Segregasi Bebas)
+                        </span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-slate-800 mt-2">A. Persilangan Monohibrid (Satu Sifat Beda)</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            <strong>Persilangan monohibrid</strong> adalah persilangan antara dua individu sejenis dengan memperhatikan <strong>satu sifat beda</strong> (misalnya warna bunga atau tinggi batang). Menurut <strong>Hukum I Mendel</strong>, pada waktu pembentukan gamet, pasangan alel akan memisah secara bebas.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                        <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4">
+                            <h4 class="font-bold text-emerald-900 text-sm mb-1.5">1. Monohibrid Dominan Penuh</h4>
+                            <p class="text-xs text-slate-700 leading-relaxed">
+                                Alel dominan (<em>T</em>) menutupi sepenuhnya pengaruh alel resesif (<em>t</em>). Pada persilangan sesama heterozigot (<em>Tt × Tt</em>), menghasilkan:<br>
+                                • <strong>Rasio Genotipe F₂:</strong> 1 <em>TT</em> : 2 <em>Tt</em> : 1 <em>tt</em><br>
+                                • <strong>Rasio Fenotipe F₂:</strong> 3 Tinggi : 1 Pendek (75% : 25%)
+                            </p>
+                        </div>
+                        <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4">
+                            <h4 class="font-bold text-amber-900 text-sm mb-1.5">2. Monohibrid Intermediet (Dominansi Tidak Sempurna)</h4>
+                            <p class="text-xs text-slate-700 leading-relaxed">
+                                Alel dominan tidak menutupi sepenuhnya alel resesif sehingga individu heterozigot (<em>Mm</em>) memiliki sifat gabungan (contoh: bunga <em>Mirabilis jalapa</em> Merah × Putih → Merah Muda).<br>
+                                • <strong>Rasio Genotipe &amp; Fenotipe F₂:</strong> 1 Merah (<em>MM</em>) : 2 Merah Muda (<em>Mm</em>) : 1 Putih (<em>mm</em>)
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- SIMULATOR PUNNETT SQUARE MONOHIBRID INTERAKTIF -->
+                    <div class="bg-gradient-to-br from-slate-50 to-emerald-50/60 border-2 border-emerald-200 rounded-2xl p-5 sm:p-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                            <div>
+                                <span class="text-xs font-bold text-teal-700 uppercase tracking-wider">Laboratorium Virtual</span>
+                                <h4 class="text-lg font-bold text-slate-800">Simulator Punnett Square Monohibrid</h4>
+                            </div>
+                            <span class="text-xs text-slate-500 bg-white px-3 py-1.5 rounded-lg border border-slate-200">
+                                Ubah mode sifat dan genotipe induk untuk melihat hasil otomatis
+                            </span>
+                        </div>
+
+                        <!-- Kontrol Simulator -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">1. Pilih Sifat Pewarisan:</label>
+                                <select id="mono-mode" onchange="updateMonoSimulator()" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                                    <option value="dominan">Dominan Penuh (T = Tinggi, t = Pendek)</option>
+                                    <option value="intermediet">Intermediet (M = Merah, m = Putih)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">2. Genotipe Induk 1 (♂):</label>
+                                <select id="mono-p1" onchange="updateMonoSimulator()" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-emerald-800 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                                    <!-- Diisi JS -->
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">3. Genotipe Induk 2 (♀):</label>
+                                <select id="mono-p2" onchange="updateMonoSimulator()" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-teal-800 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                                    <!-- Diisi JS -->
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Output Punnett Square & Rasio -->
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                            <!-- Tabel Punnett 2x2 -->
+                            <div class="lg:col-span-5 flex flex-col items-center">
+                                <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Diagram Papan Catur (Punnett Square)</p>
+                                <table class="w-full max-w-xs border-collapse text-center bg-white rounded-xl overflow-hidden shadow-sm border border-slate-300">
+                                    <thead>
+                                        <tr>
+                                            <th class="p-3 bg-slate-100 border border-slate-300 text-xs font-bold text-slate-500">♀ \ ♂</th>
+                                            <th id="mono-g1-0" class="p-3 bg-emerald-700 text-white border border-slate-300 font-bold text-base">T</th>
+                                            <th id="mono-g1-1" class="p-3 bg-emerald-700 text-white border border-slate-300 font-bold text-base">t</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <th id="mono-g2-0" class="p-3 bg-teal-700 text-white border border-slate-300 font-bold text-base">T</th>
+                                            <td id="mono-cell-00" class="p-3 border border-slate-300"></td>
+                                            <td id="mono-cell-01" class="p-3 border border-slate-300"></td>
+                                        </tr>
+                                        <tr>
+                                            <th id="mono-g2-1" class="p-3 bg-teal-700 text-white border border-slate-300 font-bold text-base">t</th>
+                                            <td id="mono-cell-10" class="p-3 border border-slate-300"></td>
+                                            <td id="mono-cell-11" class="p-3 border border-slate-300"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Hasil Analisis Rasio -->
+                            <div class="lg:col-span-7 space-y-4">
+                                <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+                                    <h5 class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-2">Rasio Genotipe Keturunan:</h5>
+                                    <div id="mono-genotype-ratio" class="flex flex-wrap gap-2"></div>
+                                </div>
+                                <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+                                    <h5 class="text-xs font-bold uppercase tracking-wider text-teal-700 mb-2">Rasio &amp; Persentase Fenotipe Keturunan:</h5>
+                                    <div id="mono-phenotype-ratio" class="space-y-2"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =====================================================================
+                 BAGIAN B: PERSILANGAN DIHIBRID (HUKUM II MENDEL)
+                 ===================================================================== -->
+            <div id="subtopic-dihybrid" class="sub-topic-panel hidden space-y-6">
+                <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-teal-100">
+                    <div class="border-b border-slate-100 pb-4 mb-6">
+                        <span class="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-100 px-3 py-1 rounded-full">
+                            Hukum II Mendel (Hukum Pengelompokan Gen Secara Bebas)
+                        </span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-slate-800 mt-2">B. Persilangan Dihibrid (Dua Sifat Beda)</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            <strong>Persilangan dihibrid</strong> adalah persilangan antara dua individu sejenis dengan memperhatikan <strong>dua sifat beda sekaligus</strong>. Contoh klasik Mendel: menyilangkan kacang kapri berbiji <strong>Bulat Kuning (<em>BBKK</em>)</strong> dengan kacang kapri berbiji <strong>Kisut Hijau (<em>bbkk</em>)</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Alur P1 -> F1 -> P2 -> F2 -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 text-xs sm:text-sm">
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                            <span class="font-bold text-emerald-800 block mb-1">Langkah 1: Persilangan P₁ → F₁</span>
+                            <p class="text-slate-600">
+                                <strong>P₁:</strong> <em>BBKK</em> (Bulat Kuning) × <em>bbkk</em> (Kisut Hijau)<br>
+                                <strong>Gamet:</strong> <em>BK</em> × <em>bk</em><br>
+                                <strong>F₁:</strong> 100% <strong><em>BbKk</em> (Bulat Kuning)</strong>
+                            </p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                            <span class="font-bold text-teal-800 block mb-1">Langkah 2: Pembentukan Gamet P₂</span>
+                            <p class="text-slate-600">
+                                Sesama F₁ disilangkan: <strong><em>BbKk</em> × <em>BbKk</em></strong>.<br>
+                                Masing-masing induk membentuk <strong>4 macam gamet</strong> secara bebas: <strong><em>BK, Bk, bK, bk</em></strong>.
+                            </p>
+                        </div>
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+                            <span class="font-bold text-emerald-900 block mb-1">Langkah 3: Rasio Fenotipe F₂</span>
+                            <p class="text-slate-700 font-medium">
+                                • Bulat Kuning (<em>B_K_</em>) = <strong>9</strong> (56,25%)<br>
+                                • Bulat Hijau (<em>B_kk</em>) = <strong>3</strong> (18,75%)<br>
+                                • Kisut Kuning (<em>bbK_</em>) = <strong>3</strong> (18,75%)<br>
+                                • Kisut Hijau (<em>bbkk</em>) = <strong>1</strong> (6,25%)
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- SIMULATOR PUNNETT SQUARE DIHIBRID 4x4 INTERAKTIF -->
+                    <div class="bg-gradient-to-br from-slate-50 to-teal-50/50 border-2 border-teal-200 rounded-2xl p-5 sm:p-6">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+                            <div>
+                                <span class="text-xs font-bold text-teal-700 uppercase tracking-wider">Eksplorasi Papan Catur F₂ (16 Kombinasi)</span>
+                                <h4 class="text-lg font-bold text-slate-800">Punnett Square Dihibrid: <em>BbKk × BbKk</em></h4>
+                                <p class="text-xs text-slate-500 mt-0.5">Klik salah satu tombol fenotipe di bawah ini untuk menyorot posisinya pada tabel!</p>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Filter Sorotan Fenotipe -->
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            <button onclick="highlightDihybrid('all')" id="dh-btn-all" class="dh-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-white shadow-sm transition">
+                                Semua Kombinasi (16)
+                            </button>
+                            <button onclick="highlightDihybrid('BK')" id="dh-btn-BK" class="dh-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200 transition">
+                                🟡 Bulat Kuning: 9/16 (56,25%)
+                            </button>
+                            <button onclick="highlightDihybrid('Bk')" id="dh-btn-Bk" class="dh-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-300 hover:bg-emerald-200 transition">
+                                🟢 Bulat Hijau: 3/16 (18,75%)
+                            </button>
+                            <button onclick="highlightDihybrid('bK')" id="dh-btn-bK" class="dh-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-orange-100 text-orange-900 border border-orange-300 hover:bg-orange-200 transition">
+                                🟠 Kisut Kuning: 3/16 (18,75%)
+                            </button>
+                            <button onclick="highlightDihybrid('bk')" id="dh-btn-bk" class="dh-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-100 text-rose-900 border border-rose-300 hover:bg-rose-200 transition">
+                                🔴 Kisut Hijau: 1/16 (6,25%)
+                            </button>
+                        </div>
+
+                        <!-- Tabel 4x4 -->
+                        <div class="overflow-x-auto">
+                            <table class="w-full min-w-[540px] border-collapse text-center bg-white rounded-xl overflow-hidden shadow-sm border border-slate-300">
+                                <thead>
+                                    <tr>
+                                        <th class="p-2.5 bg-slate-200 border border-slate-300 text-xs font-bold text-slate-700">Gamet ♀ \ ♂</th>
+                                        <th class="p-2.5 bg-teal-700 text-white border border-slate-300 font-bold text-sm">BK</th>
+                                        <th class="p-2.5 bg-teal-700 text-white border border-slate-300 font-bold text-sm">Bk</th>
+                                        <th class="p-2.5 bg-teal-700 text-white border border-slate-300 font-bold text-sm">bK</th>
+                                        <th class="p-2.5 bg-teal-700 text-white border border-slate-300 font-bold text-sm">bk</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dihybrid-table-body">
+                                    <!-- Diisi otomatis via JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =====================================================================
+                 BAGIAN C: KELAINAN / PENYAKIT MENURUN PADA MANUSIA
+                 ===================================================================== -->
+            <div id="subtopic-penyakit" class="sub-topic-panel hidden space-y-6">
+                <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-emerald-100">
+                    <div class="border-b border-slate-100 pb-4 mb-6">
+                        <span class="text-xs font-bold uppercase tracking-wider text-rose-700 bg-rose-100 px-3 py-1 rounded-full">
+                            Genetika Manusia
+                        </span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-slate-800 mt-2">C. Kelainan dan Penyakit Menurun pada Manusia</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            Penyakit menurun diwariskan melalui gen dari orang tua kepada anaknya, bersifat <strong>tidak menular</strong>, dan umumnya <strong>tidak dapat disembuhkan secara total</strong> (namun gejalanya dapat dikendalikan). Berdasarkan jenis kromosom pembawanya, dibedakan menjadi terpaut <strong>Autosom</strong> dan terpaut <strong>Gonosom (Kromosom X)</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Filter Autosom vs Gonosom -->
+                    <div class="flex flex-wrap gap-2 mb-5">
+                        <button onclick="filterDisorders('all')" class="dis-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white transition">Semua (5 Kelainan)</button>
+                        <button onclick="filterDisorders('autosom')" class="dis-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-emerald-50 transition">Terpaut Autosom (Kromosom Tubuh)</button>
+                        <button onclick="filterDisorders('gonosom')" class="dis-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-emerald-50 transition">Terpaut Gonosom (Kromosom X)</button>
+                    </div>
+
+                    <div id="disorders-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- Diisi otomatis via JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- =====================================================================
+                 BAGIAN D: PEWARISAN GOLONGAN DARAH (SISTEM ABO)
+                 ===================================================================== -->
+            <div id="subtopic-darah" class="sub-topic-panel hidden space-y-6">
+                <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-rose-100">
+                    <div class="border-b border-slate-100 pb-4 mb-6">
+                        <span class="text-xs font-bold uppercase tracking-wider text-rose-700 bg-rose-100 px-3 py-1 rounded-full">
+                            Alel Ganda (Multiple Alleles)
+                        </span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-slate-800 mt-2">D. Pewarisan Golongan Darah (Sistem ABO)</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            Golongan darah sistem ABO dikendalikan oleh gen <strong><em>I</em> (Isoaglutinogen)</strong> yang memiliki tiga macam alel: <strong><em>I<sup>A</sup></em></strong>, <strong><em>I<sup>B</sup></em></strong>, dan <strong><em>I<sup>O</sup></em></strong> (atau <em>i</em>). Alel <em>I<sup>A</sup></em> dan <em>I<sup>B</sup></em> bersifat <strong>kodominan</strong> (sama-sama dominan), sedangkan keduanya dominan terhadap <em>I<sup>O</sup></em> (resesif).
+                        </p>
+                    </div>
+
+                    <!-- Tabel Referensi Genotipe Golongan Darah -->
+                    <div class="overflow-x-auto rounded-xl border border-slate-200 mb-8">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="bg-rose-700 text-white">
+                                    <th class="py-3 px-4 font-bold">Fenotipe (Golongan Darah)</th>
+                                    <th class="py-3 px-4 font-bold">Kemungkinan Genotipe</th>
+                                    <th class="py-3 px-4 font-bold">Jenis Genotipe</th>
+                                    <th class="py-3 px-4 font-bold">Gamet yang Dibentuk</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200">
+                                <tr class="hover:bg-rose-50/40">
+                                    <td class="py-3 px-4 font-bold text-rose-800">Golongan Darah A</td>
+                                    <td class="py-3 px-4 font-semibold"><em>I<sup>A</sup>I<sup>A</sup></em> atau <em>I<sup>A</sup>I<sup>O</sup></em></td>
+                                    <td class="py-3 px-4 text-slate-600">Homozigot (<em>I<sup>A</sup>I<sup>A</sup></em>) / Heterozigot (<em>I<sup>A</sup>I<sup>O</sup></em>)</td>
+                                    <td class="py-3 px-4 text-slate-600"><em>I<sup>A</sup></em> saja / <em>I<sup>A</sup></em> dan <em>I<sup>O</sup></em></td>
+                                </tr>
+                                <tr class="hover:bg-rose-50/40">
+                                    <td class="py-3 px-4 font-bold text-rose-800">Golongan Darah B</td>
+                                    <td class="py-3 px-4 font-semibold"><em>I<sup>B</sup>I<sup>B</sup></em> atau <em>I<sup>B</sup>I<sup>O</sup></em></td>
+                                    <td class="py-3 px-4 text-slate-600">Homozigot (<em>I<sup>B</sup>I<sup>B</sup></em>) / Heterozigot (<em>I<sup>B</sup>I<sup>O</sup></em>)</td>
+                                    <td class="py-3 px-4 text-slate-600"><em>I<sup>B</sup></em> saja / <em>I<sup>B</sup></em> dan <em>I<sup>O</sup></em></td>
+                                </tr>
+                                <tr class="hover:bg-rose-50/40">
+                                    <td class="py-3 px-4 font-bold text-rose-800">Golongan Darah AB</td>
+                                    <td class="py-3 px-4 font-semibold"><em>I<sup>A</sup>I<sup>B</sup></em></td>
+                                    <td class="py-3 px-4 text-slate-600">Heterozigot (Kodominan)</td>
+                                    <td class="py-3 px-4 text-slate-600"><em>I<sup>A</sup></em> dan <em>I<sup>B</sup></em></td>
+                                </tr>
+                                <tr class="hover:bg-rose-50/40">
+                                    <td class="py-3 px-4 font-bold text-rose-800">Golongan Darah O</td>
+                                    <td class="py-3 px-4 font-semibold"><em>I<sup>O</sup>I<sup>O</sup></em> (atau <em>ii</em>)</td>
+                                    <td class="py-3 px-4 text-slate-600">Homozigot Resesif</td>
+                                    <td class="py-3 px-4 text-slate-600"><em>I<sup>O</sup></em> saja</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- SIMULATOR KALKULATOR GOLONGAN DARAH ANAK -->
+                    <div class="bg-gradient-to-br from-rose-50/60 to-amber-50/40 border-2 border-rose-200 rounded-2xl p-5 sm:p-6">
+                        <div class="mb-5">
+                            <span class="text-xs font-bold text-rose-700 uppercase tracking-wider">Kalkulator Genetika</span>
+                            <h4 class="text-lg font-bold text-slate-800">Simulator Cek Kemungkinan Golongan Darah Anak</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Pilih genotipe golongan darah Ayah dan Ibu untuk menghitung peluang golongan darah anak.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">Golongan Darah &amp; Genotipe Ayah (♂):</label>
+                                <select id="blood-father" onchange="calculateBloodType()" class="w-full p-3 rounded-xl border border-rose-300 bg-white text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-rose-500 focus:outline-none">
+                                    <option value="IA,IA">Golongan A Homozigot (IᴬIᴬ)</option>
+                                    <option value="IA,IO" selected>Golongan A Heterozigot (IᴬIᴼ)</option>
+                                    <option value="IB,IB">Golongan B Homozigot (IᴮIᴮ)</option>
+                                    <option value="IB,IO">Golongan B Heterozigot (IᴮIᴼ)</option>
+                                    <option value="IA,IB">Golongan AB (IᴬIᴮ)</option>
+                                    <option value="IO,IO">Golongan O (IᴼIᴼ)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">Golongan Darah &amp; Genotipe Ibu (♀):</label>
+                                <select id="blood-mother" onchange="calculateBloodType()" class="w-full p-3 rounded-xl border border-rose-300 bg-white text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-rose-500 focus:outline-none">
+                                    <option value="IA,IA">Golongan A Homozigot (IᴬIᴬ)</option>
+                                    <option value="IA,IO">Golongan A Heterozigot (IᴬIᴼ)</option>
+                                    <option value="IB,IB">Golongan B Homozigot (IᴮIᴮ)</option>
+                                    <option value="IB,IO" selected>Golongan B Heterozigot (IᴮIᴼ)</option>
+                                    <option value="IA,IB">Golongan AB (IᴬIᴮ)</option>
+                                    <option value="IO,IO">Golongan O (IᴼIᴼ)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Hasil Perhitungan Golongan Darah -->
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                            <div class="lg:col-span-5">
+                                <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 text-center">Tabel Persilangan Gamet</p>
+                                <table class="w-full max-w-xs mx-auto border-collapse text-center bg-white rounded-xl overflow-hidden shadow-sm border border-rose-200">
+                                    <thead>
+                                        <tr>
+                                            <th class="p-2.5 bg-slate-100 border border-rose-200 text-xs font-bold text-slate-500">Ibu \ Ayah</th>
+                                            <th id="bg-f0" class="p-2.5 bg-rose-700 text-white border border-rose-200 font-bold text-sm">Iᴬ</th>
+                                            <th id="bg-f1" class="p-2.5 bg-rose-700 text-white border border-rose-200 font-bold text-sm">Iᴼ</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <th id="bg-m0" class="p-2.5 bg-amber-600 text-white border border-rose-200 font-bold text-sm">Iᴮ</th>
+                                            <td id="bg-c00" class="p-2.5 border border-rose-200 text-xs"></td>
+                                            <td id="bg-c01" class="p-2.5 border border-rose-200 text-xs"></td>
+                                        </tr>
+                                        <tr>
+                                            <th id="bg-m1" class="p-2.5 bg-amber-600 text-white border border-rose-200 font-bold text-sm">Iᴼ</th>
+                                            <td id="bg-c10" class="p-2.5 border border-rose-200 text-xs"></td>
+                                            <td id="bg-c11" class="p-2.5 border border-rose-200 text-xs"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="lg:col-span-7 bg-white rounded-xl p-5 border border-rose-200 shadow-sm">
+                                <h5 class="text-xs font-bold uppercase tracking-wider text-rose-700 mb-3">Kemungkinan Golongan Darah Anak:</h5>
+                                <div id="blood-result-bars" class="space-y-3"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- =========================================================================
+             TAB 2: CONTOH SOAL & PEMBAHASAN LENGKAP
+             ========================================================================= -->
+        <section id="tab-contoh" class="tab-panel hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-emerald-100">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5 mb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">
+                            Panduan Penyelesaian Sistematis
+                        </span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800 mt-2">Contoh Soal &amp; Pembahasan Lengkap</h2>
+                        <p class="text-sm text-slate-500 mt-1">Mencakup Monohibrid, Dihibrid, Penyakit Menurun (Albino &amp; Buta Warna), serta Golongan Darah ABO.</p>
+                    </div>
+                    <button onclick="toggleAllExamples()" id="btn-master-examples" class="self-start sm:self-auto px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-200 transition">
+                        Buka Semua Pembahasan
+                    </button>
+                </div>
+
+                <div id="examples-list" class="space-y-5">
+                    <!-- Diisi otomatis via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             TAB 3: LATIHAN SOAL INTERAKTIF (10 BUTIR) & PENILAIAN
+             ========================================================================= -->
+        <section id="tab-latihan" class="tab-panel hidden space-y-6">
+
+            <!-- Identitas Siswa & Navigasi Nomor Soal -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-emerald-100 space-y-5 no-print">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-100 px-3 py-1 rounded-full">
+                            Evaluasi Pemahaman Siswa
+                        </span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800 mt-2">Latihan Soal Pewarisan Sifat (10 Butir)</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">Isi identitasmu terlebih dahulu, jawab seluruh 10 soal, lalu klik <strong>"Selesai &amp; Hitung Nilai"</strong>.</p>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-3 flex items-center gap-3 shrink-0 self-start md:self-auto">
+                        <div class="text-right">
+                            <p class="text-[11px] text-slate-500 font-semibold">Progress</p>
+                            <p class="text-base font-extrabold text-emerald-800"><span id="quiz-answered-num">0</span> / 10 Soal</p>
+                        </div>
+                        <div id="quiz-progress-circle" class="w-11 h-11 rounded-full bg-white border-2 border-emerald-500 flex items-center justify-center font-bold text-xs text-emerald-800 shadow-sm">
+                            0%
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Input Nama & Kelas Siswa -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div>
+                        <label for="student-name" class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap Siswa:</label>
+                        <input type="text" id="student-name" placeholder="Contoh: Ahmad Fauzan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label for="student-class" class="block text-xs font-bold text-slate-700 mb-1">Kelas / No. Absen:</label>
+                        <input type="text" id="student-class" placeholder="Contoh: IX-A / 04" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <!-- Navigasi Cepat Nomor Soal (1 - 10) -->
+                <div>
+                    <p class="text-xs font-bold text-slate-500 mb-2">Navigasi Nomor Soal (Klik untuk melompat ke soal):</p>
+                    <div id="question-nav-pills" class="flex flex-wrap gap-2">
+                        <!-- Diisi JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel Skor & Hasil Evaluasi (Muncul Setelah Submit) -->
+            <div id="quiz-score-banner" class="hidden bg-gradient-to-r from-emerald-800 via-teal-700 to-emerald-900 text-white rounded-2xl p-6 sm:p-8 shadow-lg border border-emerald-400/30">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="space-y-2 text-center md:text-left">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-white/15 text-emerald-100">
+                            <span>🎓 Laporan Hasil Belajar Siswa</span>
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold" id="score-predicate">Sangat Baik!</h3>
+                        <p class="text-xs sm:text-sm text-emerald-100">
+                            Peserta: <strong id="display-student-info" class="text-amber-300">Siswa</strong>
+                        </p>
+                        <p class="text-xs sm:text-sm text-emerald-100/90 max-w-xl" id="score-message">
+                            Selamat! Kamu telah menyelesaikan latihan soal Pewarisan Sifat. Simak kunci jawaban dan pembahasan pada setiap nomor di bawah ini.
+                        </p>
+                        <div class="pt-2 flex flex-wrap justify-center md:justify-start gap-3 text-xs font-semibold">
+                            <span class="bg-emerald-950/50 px-3 py-1.5 rounded-lg border border-emerald-400/30">✅ Benar: <strong id="score-correct">0</strong></span>
+                            <span class="bg-rose-950/50 px-3 py-1.5 rounded-lg border border-rose-400/30">❌ Salah: <strong id="score-wrong">0</strong></span>
+                        </div>
+                    </div>
+                    <div class="bg-white text-slate-900 px-8 py-5 rounded-2xl shadow-md text-center shrink-0">
+                        <span class="block text-xs font-bold uppercase tracking-wider text-slate-400">Nilai Akhir</span>
+                        <span class="block text-5xl font-extrabold text-emerald-700 my-1" id="score-number">100</span>
+                        <span class="block text-[11px] font-semibold text-slate-500">Maksimal 100</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daftar 10 Soal -->
+            <div id="quiz-items-wrapper" class="space-y-5">
+                <!-- Diisi otomatis via JavaScript -->
+            </div>
+
+            <!-- Tombol Kontrol Latihan -->
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-emerald-100 flex flex-col sm:flex-row items-center justify-between gap-4 no-print">
+                <p id="quiz-alert-text" class="text-xs sm:text-sm text-amber-700 font-semibold hidden">
+                    ⚠️ Mohon lengkapi semua jawaban sebelum menghitung nilai!
+                </p>
+                <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto sm:ml-auto justify-end">
+                    <button onclick="resetLatihan()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+                        <span>🔄</span> Ulangi Latihan
+                    </button>
+                    <button onclick="printResult()" id="btn-print-result" class="hidden px-4 py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+                        <span>🖨️</span> Cetak / Simpan Hasil (PDF)
+                    </button>
+                    <button onclick="submitLatihan()" id="btn-submit-latihan" class="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition flex items-center gap-2">
+                        <span>🎯</span> Selesai &amp; Hitung Nilai
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-emerald-100 mt-12 py-6">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <p>Bahan Ajar Interaktif IPA • Materi <strong>Pewarisan Sifat pada Makhluk Hidup (Hereditas)</strong></p>
+            <p>Disusun oleh: <strong class="text-emerald-700">Ibu Iin Indriyati</strong></p>
+        </div>
+    </footer>
+
+    <!-- =========================================================================
+         JAVASCRIPT LOGIKA SIMULASI, CONTOH SOAL & EVALUASI
+         ========================================================================= -->
+    <script>
+        // =========================================================================
+        // 1. LOGIKA SIMULATOR MONOHIBRID
+        // =========================================================================
+        function populateMonoSelects() {
+            const mode = document.getElementById('mono-mode').value;
+            const p1Select = document.getElementById('mono-p1');
+            const p2Select = document.getElementById('mono-p2');
+
+            const prevP1 = p1Select.selectedIndex >= 0 ? p1Select.selectedIndex : 1;
+            const prevP2 = p2Select.selectedIndex >= 0 ? p2Select.selectedIndex : 1;
+
+            const optionsData = mode === 'dominan'
+                ? [
+                    { val: 'T,T', label: 'TT (Homozigot Dominan - Tinggi)' },
+                    { val: 'T,t', label: 'Tt (Heterozigot - Tinggi)' },
+                    { val: 't,t', label: 'tt (Homozigot Resesif - Pendek)' }
+                  ]
+                : [
+                    { val: 'M,M', label: 'MM (Homozigot - Merah)' },
+                    { val: 'M,m', label: 'Mm (Heterozigot - Merah Muda)' },
+                    { val: 'm,m', label: 'mm (Homozigot - Putih)' }
+                  ];
+
+            [p1Select, p2Select].forEach((sel, idx) => {
+                sel.innerHTML = optionsData.map(opt => `<option value="${opt.val}">${opt.label}</option>`).join('');
+                sel.selectedIndex = idx === 0 ? prevP1 : prevP2;
+            });
+        }
+
+        function getMonoPhenotype(genotype, mode) {
+            if (mode === 'dominan') {
+                if (genotype.includes('T')) return { name: 'Tinggi', color: 'bg-emerald-100 text-emerald-900 border-emerald-300' };
+                return { name: 'Pendek', color: 'bg-amber-100 text-amber-900 border-amber-300' };
+            } else {
+                if (genotype === 'MM') return { name: 'Merah', color: 'bg-rose-100 text-rose-900 border-rose-300' };
+                if (genotype === 'Mm') return { name: 'Merah Muda', color: 'bg-pink-100 text-pink-900 border-pink-300' };
+                return { name: 'Putih', color: 'bg-slate-100 text-slate-800 border-slate-300' };
+            }
+        }
+
+        function formatGenotypePair(a, b) {
+            // Huruf kapital selalu di depan
+            if (a === b) return a + b;
+            return a === a.toUpperCase() ? a + b : b + a;
+        }
+
+        function updateMonoSimulator() {
+            const p1Select = document.getElementById('mono-p1');
+            if (!p1Select.options.length) populateMonoSelects();
+
+            const mode = document.getElementById('mono-mode').value;
+            // Re-populate jika huruf tidak sesuai mode
+            if ((mode === 'dominan' && p1Select.value.includes('M')) || (mode === 'intermediet' && p1Select.value.includes('T'))) {
+                populateMonoSelects();
+            }
+
+            const g1 = document.getElementById('mono-p1').value.split(',');
+            const g2 = document.getElementById('mono-p2').value.split(',');
+
+            document.getElementById('mono-g1-0').textContent = g1[0];
+            document.getElementById('mono-g1-1').textContent = g1[1];
+            document.getElementById('mono-g2-0').textContent = g2[0];
+            document.getElementById('mono-g2-1').textContent = g2[1];
+
+            const genoCounts = {};
+            const phenoCounts = {};
+
+            for (let r = 0; r < 2; r++) {
+                for (let c = 0; c < 2; c++) {
+                    const geno = formatGenotypePair(g1[c], g2[r]);
+                    const pheno = getMonoPhenotype(geno, mode);
+
+                    genoCounts[geno] = (genoCounts[geno] || 0) + 1;
+                    if (!phenoCounts[pheno.name]) {
+                        phenoCounts[pheno.name] = { count: 0, color: pheno.color };
+                    }
+                    phenoCounts[pheno.name].count += 1;
+
+                    const cell = document.getElementById(`mono-cell-${r}${c}`);
+                    cell.innerHTML = `
+                        <div class="font-extrabold text-base text-slate-800">${geno}</div>
+                        <span class="inline-block mt-1 px-2 py-0.5 rounded text-[11px] font-semibold border ${pheno.color}">${pheno.name}</span>
+                    `;
+                }
+            }
+
+            // Render Rasio Genotipe
+            const genoContainer = document.getElementById('mono-genotype-ratio');
+            genoContainer.innerHTML = Object.entries(genoCounts).map(([g, count]) => `
+                <span class="px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900">
+                    ${g} = ${count}/4 (${count * 25}%)
+                </span>
+            `).join('');
+
+            // Render Rasio Fenotipe
+            const phenoContainer = document.getElementById('mono-phenotype-ratio');
+            phenoContainer.innerHTML = Object.entries(phenoCounts).map(([name, info]) => `
+                <div>
+                    <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                        <span>${name}</span>
+                        <span>${info.count}/4 (${info.count * 25}%)</span>
+                    </div>
+                    <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                        <div class="bg-teal-600 h-2.5 rounded-full transition-all duration-300" style="width: ${info.count * 25}%"></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // =========================================================================
+        // 2. LOGIKA PUNNETT SQUARE DIHIBRID 4x4
+        // =========================================================================
+        const dihybridGametes = ['BK', 'Bk', 'bK', 'bk'];
+
+        function combineDihybridGametes(g1, g2) {
+            const b1 = g1[0], b2 = g2[0];
+            const k1 = g1[1], k2 = g2[1];
+            const bPart = b1 === b2 ? b1 + b2 : (b1 === 'B' ? 'Bb' : 'Bb');
+            const kPart = k1 === k2 ? k1 + k2 : (k1 === 'K' ? 'Kk' : 'Kk');
+            const geno = bPart + kPart;
+
+            const isRound = geno.includes('B');
+            const isYellow = geno.includes('K');
+
+            if (isRound && isYellow) return { geno, code: 'BK', label: 'Bulat Kuning', bg: 'bg-amber-50 border-amber-200 text-amber-900' };
+            if (isRound && !isYellow) return { geno, code: 'Bk', label: 'Bulat Hijau', bg: 'bg-emerald-50 border-emerald-200 text-emerald-900' };
+            if (!isRound && isYellow) return { geno, code: 'bK', label: 'Kisut Kuning', bg: 'bg-orange-50 border-orange-200 text-orange-900' };
+            return { geno, code: 'bk', label: 'Kisut Hijau', bg: 'bg-rose-50 border-rose-200 text-rose-900' };
+        }
+
+        function renderDihybridTable() {
+            const tbody = document.getElementById('dihybrid-table-body');
+            tbody.innerHTML = dihybridGametes.map(rowG => `
+                <tr>
+                    <th class="p-2.5 bg-teal-700 text-white border border-slate-300 font-bold text-sm">${rowG}</th>
+                    ${dihybridGametes.map(colG => {
+                        const res = combineDihybridGametes(rowG, colG);
+                        return `
+                            <td data-pheno="${res.code}" class="dihybrid-cell p-2 border border-slate-300 ${res.bg}">
+                                <div class="font-extrabold text-xs sm:text-sm">${res.geno}</div>
+                                <div class="text-[10px] sm:text-[11px] font-medium opacity-90 mt-0.5">${res.label}</div>
+                            </td>
+                        `;
+                    }).join('')}
+                </tr>
+            `).join('');
+        }
+
+        function highlightDihybrid(code) {
+            document.querySelectorAll('.dihybrid-cell').forEach(cell => {
+                cell.classList.remove('dimmed', 'highlighted');
+                if (code !== 'all') {
+                    if (cell.dataset.pheno === code) {
+                        cell.classList.add('highlighted');
+                    } else {
+                        cell.classList.add('dimmed');
+                    }
+                }
+            });
+        }
+
+        // =========================================================================
+        // 3. DATA KELAINAN / PENYAKIT MENURUN
+        // =========================================================================
+        const geneticDisorders = [
+            {
+                name: "Albino (Albinisme)",
+                category: "autosom",
+                chromosome: "Autosom Resesif",
+                emoji: "🧬",
+                desc: "Kelainan akibat tubuh tidak mampu membentuk pigmen melanin sehingga kulit, rambut, dan iris mata berwarna putih pucat dan sensitif terhadap cahaya matahari.",
+                genotypes: [
+                    "AA = Normal",
+                    "Aa = Normal Pembawa (Carrier)",
+                    "aa = Penderita Albino"
+                ]
+            },
+            {
+                name: "Polidaktili",
+                category: "autosom",
+                chromosome: "Autosom Dominan",
+                emoji: "🖐️",
+                desc: "Kelainan berupa jumlah jari tangan atau jari kaki berlebih (lebih dari 5 jari pada satu tangan/kaki). Dikendalikan oleh alel dominan (P).",
+                genotypes: [
+                    "PP = Penderita Polidaktili (Homozigot)",
+                    "Pp = Penderita Polidaktili (Heterozigot)",
+                    "pp = Normal"
+                ]
+            },
+            {
+                name: "Thalasemia",
+                category: "autosom",
+                chromosome: "Autosom Dominan / Kodominan",
+                emoji: "🩸",
+                desc: "Kelainan darah akibat kegagalan pembentukan rantai hemoglobin sehingga sel darah merah mudah pecah (anemia berat) dan penderita memerlukan transfusi darah rutin.",
+                genotypes: [
+                    "ThTh = Thalasemia Mayor (Berat / Letal)",
+                    "Thth = Thalasemia Minor (Ringan / Carrier)",
+                    "thth = Normal"
+                ]
+            },
+            {
+                name: "Buta Warna (Color Blindness)",
+                category: "gonosom",
+                chromosome: "Terpaut Kromosom X Resesif",
+                emoji: "👁️",
+                desc: "Ketidakmampuan sel kerucut mata membedakan warna tertentu (umumnya merah dan hijau). Lebih sering diderita laki-laki karena hanya memiliki satu kromosom X.",
+                genotypes: [
+                    "Wanita: XᶜᴮXᶜᴮ (Normal), XᶜᴮXᶜᵇ (Carrier), XᶜᵇXᶜᵇ (Buta Warna)",
+                    "Pria: XᶜᴮY (Normal), XᶜᵇY (Buta Warna — tidak ada pria carrier)"
+                ]
+            },
+            {
+                name: "Hemofilia",
+                category: "gonosom",
+                chromosome: "Terpaut Kromosom X Resesif",
+                emoji: "🩹",
+                desc: "Kelainan darah sukar membeku saat terjadi luka akibat kekurangan faktor pembeku darah. Gen resesif hemofilia (h) terpaut pada kromosom X.",
+                genotypes: [
+                    "Wanita: XᴴXᴴ (Normal), XᴴXʰ (Carrier), XʰXʰ (Penderita / umumnya letal)",
+                    "Pria: XᴴY (Normal), XʰY (Penderita Hemofilia)"
+                ]
+            }
+        ];
+
+        function renderDisorders(filter = 'all') {
+            const grid = document.getElementById('disorders-grid');
+            const list = filter === 'all' ? geneticDisorders : geneticDisorders.filter(d => d.category === filter);
+
+            grid.innerHTML = list.map(d => {
+                const badgeColor = d.category === 'autosom'
+                    ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+                    : 'bg-purple-100 text-purple-800 border-purple-200';
+                return `
+                    <div class="border border-slate-200 rounded-2xl p-5 bg-slate-50/50 hover:border-emerald-300 transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-3">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="text-2xl bg-white w-10 h-10 rounded-xl flex items-center justify-center border border-slate-200 shadow-sm">${d.emoji}</span>
+                                    <div>
+                                        <h4 class="font-bold text-slate-800 text-base">${d.name}</h4>
+                                        <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md border ${badgeColor} mt-0.5">${d.chromosome}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">${d.desc}</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-3.5 border border-slate-200/80 space-y-1">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Kombinasi Genotipe:</p>
+                            ${d.genotypes.map(g => `<p class="text-xs font-semibold text-slate-700">• ${g}</p>`).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function filterDisorders(cat) {
+            document.querySelectorAll('.dis-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-emerald-600', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-700');
+            });
+            event.target.classList.remove('bg-slate-100', 'text-slate-700');
+            event.target.classList.add('bg-emerald-600', 'text-white');
+            renderDisorders(cat);
+        }
+
+        // =========================================================================
+        // 4. LOGIKA SIMULATOR GOLONGAN DARAH ABO
+        // =========================================================================
+        function formatAllele(a) {
+            if (a === 'IA') return 'Iᴬ';
+            if (a === 'IB') return 'Iᴮ';
+            return 'Iᴼ';
+        }
+
+        function getBloodPhenotype(a1, a2) {
+            const pair = [a1, a2].sort().join('');
+            if (pair === 'IAIA' || pair === 'IAIO') return { type: 'Golongan A', geno: pair === 'IAIA' ? 'IᴬIᴬ' : 'IᴬIᴼ', color: 'bg-rose-100 text-rose-900 border-rose-300' };
+            if (pair === 'IBIB' || pair === 'IBIO') return { type: 'Golongan B', geno: pair === 'IBIB' ? 'IᴮIᴮ' : 'IᴮIᴼ', color: 'bg-amber-100 text-amber-900 border-amber-300' };
+            if (pair === 'IAIB') return { type: 'Golongan AB', geno: 'IᴬIᴮ', color: 'bg-purple-100 text-purple-900 border-purple-300' };
+            return { type: 'Golongan O', geno: 'IᴼIᴼ', color: 'bg-teal-100 text-teal-900 border-teal-300' };
+        }
+
+        function calculateBloodType() {
+            const father = document.getElementById('blood-father').value.split(',');
+            const mother = document.getElementById('blood-mother').value.split(',');
+
+            document.getElementById('bg-f0').textContent = formatAllele(father[0]);
+            document.getElementById('bg-f1').textContent = formatAllele(father[1]);
+            document.getElementById('bg-m0').textContent = formatAllele(mother[0]);
+            document.getElementById('bg-m1').textContent = formatAllele(mother[1]);
+
+            const counts = { 'Golongan A': 0, 'Golongan B': 0, 'Golongan AB': 0, 'Golongan O': 0 };
+
+            for (let r = 0; r < 2; r++) {
+                for (let c = 0; c < 2; c++) {
+                    const res = getBloodPhenotype(father[c], mother[r]);
+                    counts[res.type] += 1;
+                    const cell = document.getElementById(`bg-c${r}${c}`);
+                    cell.innerHTML = `
+                        <div class="font-extrabold text-sm text-slate-800">${res.geno}</div>
+                        <span class="inline-block mt-0.5 px-2 py-0.5 rounded text-[10px] font-bold border ${res.color}">${res.type}</span>
+                    `;
+                }
+            }
+
+            const barsContainer = document.getElementById('blood-result-bars');
+            barsContainer.innerHTML = Object.entries(counts).map(([type, count]) => {
+                const pct = count * 25;
+                return `
+                    <div>
+                        <div class="flex justify-between text-xs font-bold ${pct > 0 ? 'text-slate-800' : 'text-slate-400'} mb-1">
+                            <span>${type}</span>
+                            <span>${pct}% (${count}/4 kemungkinan)</span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                            <div class="${pct > 0 ? 'bg-rose-600' : 'bg-slate-200'} h-2.5 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // =========================================================================
+        // 5. DATA CONTOH SOAL & PEMBAHASAN LENGKAP (5 SOAL)
+        // =========================================================================
+        const exampleData = [
+            {
+                num: 1,
+                topic: "Persilangan Monohibrid Dominan Penuh",
+                question: "Tanaman kacang kapri berbatang tinggi homozigot (TT) disilangkan dengan tanaman kacang kapri berbatang pendek (tt). Sifat batang tinggi dominan penuh terhadap batang pendek. Jika keturunan pertama (F₁) disilangkan sesamanya dan menghasilkan 160 tanaman keturunan kedua (F₂), berapakah jumlah tanaman F₂ yang berbatang tinggi?",
+                steps: [
+                    "<strong>Diketahui:</strong><br>• Induk P₁ = TT (Tinggi) × tt (Pendek)<br>• Sifat dominan penuh (T = Tinggi, t = Pendek)<br>• Total populasi F₂ = 160 tanaman",
+                    "<strong>Persilangan P₁ → F₁:</strong><br>• Parental (P₁): TT × tt<br>• Gamet (G₁): T dan t<br>• Filial 1 (F₁): 100% Tt (Berbatang Tinggi heterozigot)",
+                    "<strong>Persilangan P₂ (Sesama F₁) → F₂:</strong><br>• Parental (P₂): Tt × Tt<br>• Gamet (G₂): (T, t) × (T, t)<br>• Hasil F₂: 1 TT (Tinggi) : 2 Tt (Tinggi) : 1 tt (Pendek)",
+                    "<strong>Perhitungan Jumlah Tanaman Tinggi:</strong><br>• Rasio fenotipe Tinggi = 3/4 bagian (75%)<br>• Jumlah tanaman tinggi = 3/4 × 160 = <strong>120 tanaman</strong>."
+                ]
+            },
+            {
+                num: 2,
+                topic: "Persilangan Monohibrid Intermediet",
+                question: "Persilangan antara bunga pukul empat (Mirabilis jalapa) berwarna merah (MM) dengan bunga berwarna putih (mm) menghasilkan keturunan F₁ seluruhnya berwarna merah muda (Mm). Apabila F₁ disilangkan dengan induknya yang berwarna putih (mm), tentukan persentase keturunan yang berwarna merah muda!",
+                steps: [
+                    "<strong>Diketahui:</strong><br>• Sifat intermediet: MM = Merah, Mm = Merah Muda, mm = Putih<br>• Persilangan uji (test cross): F₁ (Mm) × Induk Putih (mm)",
+                    "<strong>Diagram Persilangan:</strong><br>• Parental (P): Mm (Merah Muda) × mm (Putih)<br>• Gamet (G): (M, m) × (m)<br>• Keturunan (F): Mm (Merah Muda) dan mm (Putih)",
+                    "<strong>Perhitungan Persentase:</strong><br>• Rasio fenotipe = 1 Merah Muda (Mm) : 1 Putih (mm)<br>• Persentase bunga merah muda = 1/2 × 100% = <strong>50%</strong>."
+                ]
+            },
+            {
+                num: 3,
+                topic: "Persilangan Dihibrid (Hukum II Mendel)",
+                question: "Tanaman mangga berbuah besar rasa masam (BBmm) disilangkan dengan tanaman mangga berbuah kecil rasa manis (bbMM). Sifat buah besar (B) dominan terhadap kecil (b), dan rasa manis (M) dominan terhadap masam (m). Jika keturunan F₁ disilangkan sesamanya, berapakah peluang munculnya tanaman mangga berbuah besar rasa manis (bibit unggul) pada F₂?",
+                steps: [
+                    "<strong>Diketahui:</strong><br>• P₁ = BBmm (Besar Masam) × bbMM (Kecil Manis)<br>• Gamet P₁ = Bm dan bM",
+                    "<strong>Filial Pertama (F₁):</strong><br>• F₁ = 100% <strong>BbMm</strong> (Buah Besar Rasa Manis)",
+                    "<strong>Persilangan Sesama F₁ (P₂):</strong><br>• P₂ = BbMm × BbMm<br>• Masing-masing induk membentuk 4 gamet: BM, Bm, bM, bm<br>• Rasio fenotipe F₂ klasik = 9 (B_M_ : Besar Manis) : 3 (B_mm : Besar Masam) : 3 (bbM_ : Kecil Manis) : 1 (bbmm : Kecil Masam)",
+                    "<strong>Kesimpulan Peluang:</strong><br>• Peluang mangga berbuah besar rasa manis = <strong>9/16</strong> atau <strong>56,25%</strong>."
+                ]
+            },
+            {
+                num: 4,
+                topic: "Penyakit Menurun (Albino & Buta Warna)",
+                question: "Sepasang suami istri memiliki penglihatan normal, namun diketahui sang istri merupakan pembawa sifat (carrier) buta warna. Jika pasangan tersebut dikaruniai seorang anak laki-laki, berapakah peluang anak laki-laki tersebut menderita buta warna?",
+                steps: [
+                    "<strong>Diketahui:</strong><br>• Genotipe Ayah normal = XᶜᴮY<br>• Genotipe Ibu normal carrier = XᶜᴮXᶜᵇ",
+                    "<strong>Diagram Persilangan:</strong><br>• Parental (P): XᶜᴮY (Ayah) × XᶜᴮXᶜᵇ (Ibu)<br>• Gamet Ayah: Xᶜᴮ dan Y<br>• Gamet Ibu: Xᶜᴮ dan Xᶜᵇ",
+                    "<strong>Kemungkinan Keturunan (F₁):</strong><br>• XᶜᴮXᶜᴮ = Anak perempuan normal (25%)<br>• XᶜᴮXᶜᵇ = Anak perempuan normal carrier (25%)<br>• XᶜᴮY = Anak laki-laki normal (25%)<br>• XᶜᵇY = Anak laki-laki buta warna (25%)",
+                    "<strong>Analisis Jawaban:</strong><br>• Dari seluruh kemungkinan anak = <strong>25%</strong> (1/4).<br>• Jika ditanya khusus di antara anak laki-laki saja (ada 2 kemungkinan: XᶜᴮY dan XᶜᵇY) = 1/2 atau <strong>50%</strong>."
+                ]
+            },
+            {
+                num: 5,
+                topic: "Pewarisan Golongan Darah (Sistem ABO)",
+                question: "Seorang pria bergolongan darah A heterozigot menikah dengan seorang wanita bergolongan darah B heterozigot. Tuliskan seluruh kemungkinan golongan darah anak-anak yang dapat lahir dari pasangan tersebut beserta persentasenya!",
+                steps: [
+                    "<strong>Diketahui:</strong><br>• Golongan darah A heterozigot (Ayah) = IᴬIᴼ<br>• Golongan darah B heterozigot (Ibu) = IᴮIᴼ",
+                    "<strong>Diagram Persilangan:</strong><br>• Parental (P): IᴬIᴼ × IᴮIᴼ<br>• Gamet Ayah: Iᴬ dan Iᴼ<br>• Gamet Ibu: Iᴮ dan Iᴼ",
+                    "<strong>Kombinasi Genotipe &amp; Fenotipe Anak:</strong><br>1. IᴬIᴮ → Golongan darah <strong>AB</strong> (25%)<br>2. IᴬIᴼ → Golongan darah <strong>A</strong> (25%)<br>3. IᴮIᴼ → Golongan darah <strong>B</strong> (25%)<br>4. IᴼIᴼ → Golongan darah <strong>O</strong> (25%)",
+                    "<strong>Kesimpulan:</strong><br>• Pasangan ini berpeluang memiliki anak dengan keempat jenis golongan darah: <strong>A (25%), B (25%), AB (25%), dan O (25%)</strong>."
+                ]
+            }
+        ];
+
+        function renderExamples() {
+            const container = document.getElementById('examples-list');
+            container.innerHTML = exampleData.map((item, idx) => `
+                <div class="border border-slate-200 rounded-2xl p-5 bg-slate-50/50 hover:border-emerald-300 transition">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="text-xs font-bold text-emerald-900 bg-emerald-100 px-3 py-1 rounded-lg">
+                            Contoh Soal #${item.num}
+                        </span>
+                        <span class="text-xs font-semibold text-teal-800 bg-teal-50 px-3 py-1 rounded-lg border border-teal-200">
+                            ${item.topic}
+                        </span>
+                    </div>
+                    <p class="text-sm sm:text-base font-medium text-slate-800 leading-relaxed mb-4">
+                        ${item.question}
+                    </p>
+                    <button onclick="toggleSingleExample(${idx})" id="btn-ex-${idx}" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-2 shadow-sm">
+                        <span>👁️</span> Lihat Pembahasan
+                    </button>
+                    <div id="box-ex-${idx}" class="hidden mt-4 bg-white border-l-4 border-emerald-600 rounded-r-xl p-4 sm:p-5 shadow-sm space-y-2.5 text-xs sm:text-sm text-slate-700">
+                        <p class="font-bold text-emerald-800 uppercase tracking-wider text-xs">Langkah Penyelesaian:</p>
+                        ${item.steps.map(st => `<div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100 leading-relaxed">${st}</div>`).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleSingleExample(idx) {
+            const box = document.getElementById(`box-ex-${idx}`);
+            const btn = document.getElementById(`btn-ex-${idx}`);
+            const isHidden = box.classList.contains('hidden');
+            if (isHidden) {
+                box.classList.remove('hidden');
+                btn.innerHTML = '<span>🙈</span> Sembunyikan Pembahasan';
+                btn.classList.replace('bg-emerald-600', 'bg-slate-600');
+                btn.classList.replace('hover:bg-emerald-700', 'hover:bg-slate-700');
+            } else {
+                box.classList.add('hidden');
+                btn.innerHTML = '<span>👁️</span> Lihat Pembahasan';
+                btn.classList.replace('bg-slate-600', 'bg-emerald-600');
+                btn.classList.replace('hover:bg-slate-700', 'hover:bg-emerald-700');
+            }
+        }
+
+        let masterExamplesOpened = false;
+        function toggleAllExamples() {
+            masterExamplesOpened = !masterExamplesOpened;
+            const masterBtn = document.getElementById('btn-master-examples');
+            masterBtn.textContent = masterExamplesOpened ? 'Tutup Semua Pembahasan' : 'Buka Semua Pembahasan';
+
+            exampleData.forEach((_, idx) => {
+                const box = document.getElementById(`box-ex-${idx}`);
+                const btn = document.getElementById(`btn-ex-${idx}`);
+                if (masterExamplesOpened) {
+                    box.classList.remove('hidden');
+                    btn.innerHTML = '<span>🙈</span> Sembunyikan Pembahasan';
+                    btn.classList.replace('bg-emerald-600', 'bg-slate-600');
+                } else {
+                    box.classList.add('hidden');
+                    btn.innerHTML = '<span>👁️</span> Lihat Pembahasan';
+                    btn.classList.replace('bg-slate-600', 'bg-emerald-600');
+                }
+            });
+        }
+
+        // =========================================================================
+        // 6. DATA & LOGIKA LATIHAN SOAL (10 BUTIR)
+        // =========================================================================
+        const quizData = [
+            {
+                id: 1,
+                category: "Konsep Genetika",
+                question: "Sifat atau ciri fisik makhluk hidup yang tampak dari luar dan dapat diamati secara langsung, seperti bentuk biji bulat, warna bunga merah, atau rambut keriting disebut...",
+                options: [
+                    "Genotipe",
+                    "Fenotipe",
+                    "Homozigot",
+                    "Kromosom"
+                ],
+                correct: 1,
+                explanation: "Fenotipe adalah sifat yang tampak atau dapat diamati secara fisik (ekspresi dari genotipe yang dipengaruhi lingkungan), sedangkan genotipe adalah susunan gen yang tidak tampak."
+            },
+            {
+                id: 2,
+                category: "Monohibrid Dominan",
+                question: "Tanaman bunga mawar merah (MM) disilangkan dengan tanaman bunga mawar putih (mm). Sifat merah dominan penuh terhadap putih. Jika keturunan F₁ disilangkan sesamanya, perbandingan fenotipe pada keturunan F₂ adalah...",
+                options: [
+                    "1 Merah : 2 Merah Muda : 1 Putih",
+                    "3 Merah : 1 Putih",
+                    "2 Merah : 2 Putih",
+                    "100% Merah"
+                ],
+                correct: 1,
+                explanation: "Pada monohibrid dominan penuh, F₁ adalah 100% Mm (Merah). Ketika Mm × Mm disilangkan, F₂ menghasilkan genotipe 1 MM : 2 Mm : 1 mm, sehingga fenotipenya adalah 3 Merah : 1 Putih."
+            },
+            {
+                id: 3,
+                category: "Monohibrid Intermediet",
+                question: "Pada tanaman bunga pukul empat (Mirabilis jalapa), warna bunga merah (MM) bersifat intermediet terhadap warna putih (mm). Jika disilangkan tanaman berbunga merah muda (Mm) dengan sesamanya, persentase keturunan yang memiliki bunga berwarna merah muda adalah...",
+                options: [
+                    "25%",
+                    "50%",
+                    "75%",
+                    "100%"
+                ],
+                correct: 1,
+                explanation: "Persilangan intermediet Mm × Mm menghasilkan 1 MM (Merah) : 2 Mm (Merah Muda) : 1 mm (Putih). Jadi peluang bunga merah muda adalah 2/4 = 50%."
+            },
+            {
+                id: 4,
+                category: "Dihibrid (Gamet)",
+                question: "Sebuah tanaman memiliki genotipe heterozigot ganda BbKk (B = biji bulat, b = biji kisut, K = warna kuning, k = warna hijau). Macam gamet yang dapat dibentuk oleh individu tersebut menurut Hukum II Mendel adalah...",
+                options: [
+                    "Bb dan Kk",
+                    "BK dan bk saja",
+                    "BK, Bk, bK, dan bk",
+                    "BB, bb, KK, dan kk"
+                ],
+                correct: 2,
+                explanation: "Menurut Hukum II Mendel (pengelompokan gen secara bebas), pasangan alel Bb dan Kk memisah lalu berpasangan bebas membentuk 2² = 4 macam gamet, yaitu BK, Bk, bK, dan bk."
+            },
+            {
+                id: 5,
+                category: "Dihibrid (HOTS)",
+                question: "Persilangan antara tanaman kedelai berbiji bulat kuning (BbKk) dengan sesamanya menghasilkan 320 tanaman keturunan F₂. Berapakah perkiraan jumlah tanaman F₂ yang memiliki sifat berbiji kisut warna kuning (bbK_)?",
+                options: [
+                    "20 tanaman",
+                    "60 tanaman",
+                    "180 tanaman",
+                    "240 tanaman"
+                ],
+                correct: 1,
+                explanation: "Rasio fenotipe F₂ pada persilangan BbKk × BbKk adalah 9 Bulat Kuning : 3 Bulat Hijau : 3 Kisut Kuning : 1 Kisut Hijau. Jadi jumlah Kisut Kuning = 3/16 × 320 = 60 tanaman."
+            },
+            {
+                id: 6,
+                category: "Penyakit Menurun (Albino)",
+                question: "Sepasang suami istri memiliki kulit normal, namun keduanya membawa gen resesif albino (heterozigot Aa). Kemungkinan pasangan tersebut melahirkan anak yang menderita albino adalah...",
+                options: [
+                    "0%",
+                    "25%",
+                    "50%",
+                    "75%"
+                ],
+                correct: 1,
+                explanation: "Persilangan Aa × Aa menghasilkan 1 AA (Normal) : 2 Aa (Normal carrier) : 1 aa (Albino). Maka peluang lahir anak penderita albino (aa) adalah 1/4 = 25%."
+            },
+            {
+                id: 7,
+                category: "Penyakit Menurun (Buta Warna)",
+                question: "Seorang wanita penderita buta warna (XᶜᵇXᶜᵇ) menikah dengan seorang pria bermata normal (XᶜᴮY). Pernyataan yang benar mengenai keturunan mereka adalah...",
+                options: [
+                    "Semua anak laki-lakinya bermata normal",
+                    "Semua anak perempuannya menderita buta warna",
+                    "Semua anak laki-lakinya menderita buta warna, sedangkan semua anak perempuannya normal carrier",
+                    "50% anak laki-laki normal dan 50% anak perempuan buta warna"
+                ],
+                correct: 2,
+                explanation: "Ibu buta warna (XᶜᵇXᶜᵇ) hanya mewariskan kromosom Xᶜᵇ. Anak laki-laki menerima kromosom Y dari ayah dan Xᶜᵇ dari ibu sehingga semuanya XᶜᵇY (buta warna). Anak perempuan menerima Xᶜᴮ dari ayah dan Xᶜᵇ dari ibu sehingga semuanya XᶜᴮXᶜᵇ (normal carrier)."
+            },
+            {
+                id: 8,
+                category: "Penyakit Menurun (Hemofilia)",
+                question: "Penyakit hemofilia merupakan kelainan darah sukar membeku yang gennya terpaut pada kromosom X resesif (Xʰ). Seorang pria penderita hemofilia memiliki susunan genotipe...",
+                options: [
+                    "XᴴY",
+                    "XʰY",
+                    "XᴴXʰ",
+                    "XYʰ"
+                ],
+                correct: 1,
+                explanation: "Gen hemofilia terpaut pada kromosom X (bukan kromosom Y). Karena pria hanya memiliki satu kromosom X, pria penderita hemofilia memiliki genotipe XʰY."
+            },
+            {
+                id: 9,
+                category: "Golongan Darah ABO",
+                question: "Seorang ibu bergolongan darah O (IᴼIᴼ) menikah dengan seorang ayah bergolongan darah AB (IᴬIᴮ). Golongan darah yang TIDAK MUNGKIN dimiliki oleh anak kandung mereka adalah...",
+                options: [
+                    "Golongan darah A",
+                    "Golongan darah B",
+                    "Golongan darah A dan B",
+                    "Golongan darah AB dan O"
+                ],
+                correct: 3,
+                explanation: "Persilangan IᴼIᴼ × IᴬIᴮ hanya menghasilkan gamet Iᴼ bertemu dengan Iᴬ atau Iᴮ, sehingga keturunannya hanya 50% IᴬIᴼ (Golongan A) dan 50% IᴮIᴼ (Golongan B). Anak tidak mungkin bergolongan darah AB maupun O."
+            },
+            {
+                id: 10,
+                category: "Golongan Darah ABO (HOTS)",
+                question: "Di sebuah rumah sakit, pasangan suami istri memiliki golongan darah A (suami) dan golongan darah B (istri). Ternyata anak pertama mereka memiliki golongan darah O. Berdasarkan fakta tersebut, genotipe golongan darah suami dan istri tersebut berturut-turut adalah...",
+                options: [
+                    "IᴬIᴬ dan IᴮIᴮ",
+                    "IᴬIᴼ dan IᴮIᴮ",
+                    "IᴬIᴬ dan IᴮIᴼ",
+                    "IᴬIᴼ dan IᴮIᴼ"
+                ],
+                correct: 3,
+                explanation: "Anak bergolongan darah O memiliki genotipe IᴼIᴼ, yang berarti ia menerima satu alel Iᴼ dari ayah dan satu alel Iᴼ dari ibu. Maka kedua orang tua harus bersifat heterozigot: Ayah (IᴬIᴼ) dan Ibu (IᴮIᴼ)."
+            }
+        ];
+
+        let studentAnswers = new Array(quizData.length).fill(null);
+        let quizSubmitted = false;
+
+        function renderQuizUI() {
+            const navContainer = document.getElementById('question-nav-pills');
+            const wrapper = document.getElementById('quiz-items-wrapper');
+            const letters = ['A', 'B', 'C', 'D'];
+
+            // Render tombol navigasi nomor 1-10
+            navContainer.innerHTML = quizData.map((q, idx) => {
+                const ans = studentAnswers[idx];
+                let pillClass = "bg-slate-100 text-slate-600 border-slate-300 hover:bg-emerald-50";
+                if (!quizSubmitted) {
+                    if (ans !== null) pillClass = "bg-emerald-600 text-white border-emerald-600 font-bold";
+                } else {
+                    if (ans === q.correct) pillClass = "bg-emerald-600 text-white border-emerald-600 font-bold";
+                    else pillClass = "bg-rose-600 text-white border-rose-600 font-bold";
+                }
+                return `
+                    <button onclick="scrollToQuestion(${idx})" class="w-9 h-9 rounded-xl border text-xs font-semibold transition flex items-center justify-center ${pillClass}">
+                        ${q.id}
+                    </button>
+                `;
+            }).join('');
+
+            // Render kartu 10 soal
+            wrapper.innerHTML = quizData.map((q, qIdx) => {
+                const chosen = studentAnswers[qIdx];
+
+                return `
+                    <div id="q-box-${qIdx}" class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 transition">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-900 font-extrabold text-sm flex items-center justify-center shrink-0">
+                                    ${q.id}
+                                </span>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-1 rounded-md border border-teal-200">
+                                    ${q.category}
+                                </span>
+                            </div>
+                        </div>
+
+                        <p class="text-slate-800 font-semibold text-sm sm:text-base leading-relaxed mb-4">
+                            ${q.question}
+                        </p>
+
+                        <div class="space-y-2.5">
+                            ${q.options.map((opt, oIdx) => {
+                                let cardStyle = "border-slate-200 bg-slate-50/60 hover:bg-emerald-50/70 hover:border-emerald-300 text-slate-700";
+                                let badgeStyle = "bg-white border-slate-300 text-slate-600";
+                                let icon = "";
+
+                                if (!quizSubmitted) {
+                                    if (chosen === oIdx) {
+                                        cardStyle = "border-emerald-600 bg-emerald-50 text-emerald-950 ring-2 ring-emerald-500/20 font-medium";
+                                        badgeStyle = "bg-emerald-600 border-emerald-600 text-white";
+                                    }
+                                } else {
+                                    if (oIdx === q.correct) {
+                                        cardStyle = "border-emerald-600 bg-emerald-100/80 text-emerald-950 font-semibold";
+                                        badgeStyle = "bg-emerald-600 border-emerald-600 text-white";
+                                        icon = "✅";
+                                    } else if (chosen === oIdx && chosen !== q.correct) {
+                                        cardStyle = "border-rose-500 bg-rose-50 text-rose-950 font-medium";
+                                        badgeStyle = "bg-rose-600 border-rose-600 text-white";
+                                        icon = "❌";
+                                    } else {
+                                        cardStyle = "border-slate-200 bg-slate-50/40 text-slate-400 opacity-75";
+                                    }
+                                }
+
+                                return `
+                                    <button onclick="chooseAnswer(${qIdx}, ${oIdx})" ${quizSubmitted ? 'disabled' : ''} class="w-full text-left p-3.5 rounded-xl border transition flex items-center justify-between gap-3 ${cardStyle}">
+                                        <div class="flex items-start gap-3">
+                                            <span class="w-6 h-6 rounded-lg border text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${badgeStyle}">
+                                                ${letters[oIdx]}
+                                            </span>
+                                            <span class="text-xs sm:text-sm leading-snug">${opt}</span>
+                                        </div>
+                                        ${icon ? `<span class="text-base shrink-0">${icon}</span>` : ''}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        ${quizSubmitted ? `
+                            <div class="mt-4 p-4 rounded-xl border ${chosen === q.correct ? 'bg-emerald-50/80 border-emerald-200' : 'bg-amber-50/80 border-amber-200'}">
+                                <p class="text-xs font-bold ${chosen === q.correct ? 'text-emerald-800' : 'text-amber-900'} mb-1">
+                                    ${chosen === q.correct ? '🎉 Jawaban Tepat!' : `💡 Kunci Jawaban: ${letters[q.correct]} • Pembahasan:`}
+                                </p>
+                                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                    ${q.explanation}
+                                </p>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+
+            // Update Progress Bar
+            const answeredCount = studentAnswers.filter(a => a !== null).length;
+            document.getElementById('quiz-answered-num').textContent = answeredCount;
+            document.getElementById('quiz-progress-circle').textContent = `${answeredCount * 10}%`;
+        }
+
+        function chooseAnswer(qIdx, oIdx) {
+            if (quizSubmitted) return;
+            studentAnswers[qIdx] = oIdx;
+            document.getElementById('quiz-alert-text').classList.add('hidden');
+            renderQuizUI();
+        }
+
+        function scrollToQuestion(qIdx) {
+            const el = document.getElementById(`q-box-${qIdx}`);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function submitLatihan() {
+            const firstUnanswered = studentAnswers.findIndex(a => a === null);
+            if (firstUnanswered !== -1) {
+                const alertEl = document.getElementById('quiz-alert-text');
+                alertEl.classList.remove('hidden');
+                alertEl.textContent = `⚠️ Soal nomor ${firstUnanswered + 1} belum dijawab. Silakan jawab semua 10 soal terlebih dahulu!`;
+                scrollToQuestion(firstUnanswered);
+                const box = document.getElementById(`q-box-${firstUnanswered}`);
+                box.classList.add('ring-2', 'ring-amber-400');
+                setTimeout(() => box.classList.remove('ring-2', 'ring-amber-400'), 2000);
+                return;
+            }
+
+            quizSubmitted = true;
+            let correctCount = 0;
+            quizData.forEach((q, idx) => {
+                if (studentAnswers[idx] === q.correct) correctCount++;
+            });
+
+            const wrongCount = quizData.length - correctCount;
+            const finalScore = correctCount * 10;
+
+            const studentName = document.getElementById('student-name').value.trim() || 'Siswa Peserta Didik';
+            const studentClass = document.getElementById('student-class').value.trim() || '-';
+
+            // Set Info Hasil & Print
+            document.getElementById('display-student-info').textContent = `${studentName} (Kelas: ${studentClass})`;
+            document.getElementById('print-student-name').textContent = studentName;
+            document.getElementById('print-student-class').textContent = studentClass;
+            document.getElementById('print-student-score').textContent = `${finalScore} / 100`;
+
+            document.getElementById('score-number').textContent = finalScore;
+            document.getElementById('score-correct').textContent = correctCount;
+            document.getElementById('score-wrong').textContent = wrongCount;
+
+            let predicate = '';
+            let msg = '';
+            if (finalScore >= 90) {
+                predicate = '🏆 Istimewa (Sangat Memuaskan)!';
+                msg = 'Luar biasa! Kamu menguasai konsep Persilangan Monohibrid, Dihibrid, Penyakit Menurun, dan Golongan Darah dengan sangat baik.';
+            } else if (finalScore >= 75) {
+                predicate = '🌟 Baik (Tuntas)!';
+                msg = 'Selamat, nilaimu sudah melampaui kriteria ketuntasan! Pelajari kembali pembahasan soal yang masih keliru di bawah ini.';
+            } else if (finalScore >= 60) {
+                predicate = '📘 Cukup Baik!';
+                msg = 'Pemahaman dasarmu sudah cukup baik, namun perlu berlatih lagi pada soal hitungan persilangan dan peta silsilah.';
+            } else {
+                predicate = '💪 Terus Berlatih & Semangat!';
+                msg = 'Jangan menyerah! Baca kembali pembahasan setiap soal di bawah ini serta gunakan simulator di Tab Materi, lalu ulangi latihan.';
+            }
+
+            document.getElementById('score-predicate').textContent = predicate;
+            document.getElementById('score-message').textContent = msg;
+
+            const banner = document.getElementById('quiz-score-banner');
+            banner.classList.remove('hidden');
+
+            const submitBtn = document.getElementById('btn-submit-latihan');
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+
+            document.getElementById('btn-print-result').classList.remove('hidden');
+
+            renderQuizUI();
+            banner.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function resetLatihan() {
+            studentAnswers = new Array(quizData.length).fill(null);
+            quizSubmitted = false;
+            document.getElementById('quiz-score-banner').classList.add('hidden');
+            document.getElementById('quiz-alert-text').classList.add('hidden');
+            document.getElementById('btn-print-result').classList.add('hidden');
+
+            const submitBtn = document.getElementById('btn-submit-latihan');
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+
+            renderQuizUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function printResult() {
+            window.print();
+        }
+
+        // =========================================================================
+        // 7. NAVIGASI TAB UTAMA & SUB-TOPIK
+        // =========================================================================
+        function switchMainTab(tabId) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.querySelectorAll('.main-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-emerald-900', 'shadow-sm');
+                btn.classList.add('text-emerald-100', 'hover:text-white', 'hover:bg-white/10');
+            });
+
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`nav-${tabId}`);
+            activeBtn.classList.remove('text-emerald-100', 'hover:text-white', 'hover:bg-white/10');
+            activeBtn.classList.add('bg-white', 'text-emerald-900', 'shadow-sm');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchSubTopic(topicId) {
+            document.querySelectorAll('.sub-topic-panel').forEach(p => p.classList.add('hidden'));
+            document.querySelectorAll('.sub-topic-btn').forEach(btn => {
+                btn.classList.remove('bg-emerald-600', 'text-white', 'shadow-sm');
+                btn.classList.add('bg-slate-50', 'text-slate-600');
+            });
+
+            document.getElementById(`subtopic-${topicId}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`subbtn-${topicId}`);
+            activeBtn.classList.remove('bg-slate-50', 'text-slate-600');
+            activeBtn.classList.add('bg-emerald-600', 'text-white', 'shadow-sm');
+        }
+
+        // =========================================================================
+        // 8. INISIALISASI SAAT HALAMAN DIMUAT
+        // =========================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            populateMonoSelects();
+            updateMonoSimulator();
+            renderDihybridTable();
+            renderDisorders('all');
+            calculateBloodType();
+            renderExamples();
+            renderQuizUI();
+        });
+    </script>
+</body>
+</html>
